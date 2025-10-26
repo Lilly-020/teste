@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState } from 'react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import {
@@ -79,6 +83,13 @@ const packages = [
 ];
 
 export default function Home() {
+  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+
+  const handlePlay = (videoUrl: string) => {
+    setActiveVideo(current => current === videoUrl ? null : videoUrl);
+  };
+
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <Header />
@@ -124,7 +135,12 @@ export default function Home() {
                   key={video.url}
                   className="aspect-[9/16] rounded-xl overflow-hidden shadow-2xl shadow-primary/20 transform hover:scale-105 transition-transform duration-300 bg-black"
                 >
-                  <HlsPlayer src={video.url} thumbnailUrl={video.thumbnailUrl} />
+                  <HlsPlayer
+                    src={video.url}
+                    thumbnailUrl={video.thumbnailUrl}
+                    isPlaying={activeVideo === video.url}
+                    onPlay={() => handlePlay(video.url)}
+                  />
                 </div>
               ))}
             </div>

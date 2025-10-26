@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
@@ -8,88 +9,89 @@ import Image from 'next/image';
 interface HlsPlayerProps {
   src: string;
   thumbnailUrl: string;
+  isPlaying: boolean;
+  onPlay: () => void;
 }
 
-type PlayerState = 'idle' | 'playing' | 'paused' | 'ended';
-
-const HlsPlayer: React.FC<HlsPlayerProps> = ({ src, thumbnailUrl }) => {
+const HlsPlayer: React.FC<HlsPlayerProps> = ({
+  src,
+  thumbnailUrl,
+  isPlaying,
+  onPlay,
+}) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const hlsRef = useRef<Hls | null>(null);
-  const [playerState, setPlayerState] = useState<PlayerState>('idle');
+  const [isPaused, setIsPaused] = useState(false);
+  const [isEnded, setIsEnded] = useState(false);
 
-  const initializePlayer = () => {
-    if (playerState !== 'idle' || !videoRef.current) return;
-
+  useEffect(() => {
     const videoElement = videoRef.current;
-    if (Hls.isSupported()) {
-      const hls = new Hls();
-      hlsRef.current = hls;
-      hls.loadSource(src);
-      hls.attachMedia(videoElement);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        videoElement.play().catch(console.error);
-        setPlayerState('playing');
-      });
-    } else if (videoElement.canPlayType('application/vnd.apple.mpegurl')) {
-      videoElement.src = src;
-      videoElement.addEventListener('loadedmetadata', () => {
-        videoElement.play().catch(console.error);
-        setPlayerState('playing');
-      });
-    }
-  };
+    if (!videoElement) return;
 
-  const handleTogglePlay = () => {
-    if (!videoRef.current) return;
+    const initializeHls = () => {
+      if (Hls.isSupported()) {
+        const hls = new Hls();
+        hlsRef.current = hls;
+        hls.loadSource(src);
+        hls.attachMedia(videoElement);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          videoElement.play().catch(console.error);
+        });
+      } else if (videoElement.canPlayType('application/vnd.apple.mpegurl')) {
+        videoElement.src = src;
+        videoElement.play().catch(console.error);
+      }
+    };
 
-    switch (playerState) {
-      case 'idle':
-      case 'ended':
-        initializePlayer();
-        break;
-      case 'playing':
-        videoRef.current.pause();
-        break;
-      case 'paused':
-        videoRef.current.play().catch(console.error);
-        break;
+    if (isPlaying) {
+      initializeHls();
+      setIsEnded(false);
+      setIsPaused(false);
+    } else {
+      videoElement.pause();
+      if (hlsRef.current) {
+        hlsRef.current.destroy();
+        hlsRef.current = null;
+      }
+      videoElement.removeAttribute('src');
+      videoElement.load();
     }
-  };
+    
+    return () => {
+        if (hlsRef.current) {
+            hlsRef.current.destroy();
+        }
+    }
+  }, [isPlaying, src]);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const onPlay = () => setPlayerState('playing');
-    const onPause = () => setPlayerState('paused');
-    const onEnded = () => setPlayerState('ended');
+    const onPause = () => !video.ended && setIsPaused(true);
+    const onPlay = () => setIsPaused(false);
+    const onEnded = () => {
+      setIsEnded(true);
+      onPlay(); // This will actually trigger the parent to set activeVideo to null
+    };
 
-    video.addEventListener('play', onPlay);
     video.addEventListener('pause', onPause);
+    video.addEventListener('play', onPlay);
     video.addEventListener('ended', onEnded);
 
     return () => {
-      video.removeEventListener('play', onPlay);
       video.removeEventListener('pause', onPause);
+      video.removeEventListener('play', onPlay);
       video.removeEventListener('ended', onEnded);
     };
-  }, []);
+  }, [onPlay]);
 
-  useEffect(() => {
-    // Cleanup HLS instance on component unmount
-    return () => {
-      if (hlsRef.current) {
-        hlsRef.current.destroy();
-      }
-    };
-  }, []);
-  
-  const showThumbnail = playerState === 'idle' || playerState === 'ended';
+  const showThumbnail = !isPlaying || isEnded;
 
   return (
     <div
       className="relative w-full h-full cursor-pointer"
-      onClick={handleTogglePlay}
+      onClick={onPlay}
     >
       {showThumbnail && (
         <div className="absolute inset-0 flex items-center justify-center z-10">
@@ -104,7 +106,7 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({ src, thumbnailUrl }) => {
           <PlayCircle className="w-20 h-20 text-white/80 hover:text-white transition-colors" />
         </div>
       )}
-      {playerState === 'paused' && (
+      {isPaused && !isEnded && (
         <div className="absolute inset-0 flex items-center justify-center z-10 opacity-0 hover:opacity-100 transition-opacity duration-300 bg-black/40">
           <PauseCircle className="w-20 h-20 text-white/80" />
         </div>
@@ -114,6 +116,7 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({ src, thumbnailUrl }) => {
         className="w-full h-full"
         style={{ objectFit: 'cover' }}
         playsInline
+        muted={false} 
       />
     </div>
   );
