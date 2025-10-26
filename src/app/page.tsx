@@ -11,8 +11,11 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle } from 'lucide-react';
+import HlsPlayer from '@/components/hls-player';
 
-const videoIds = ['unhByMH9okE', 'uw9k35bh-CA', 'ma8L2r5_TmQ'];
+const youtubeVideoIds = ['unhByMH9okE', 'uw9k35bh-CA'];
+const hlsVideoUrl = 'https://stream.cakto.com.br/ec35484b-fcd5-4c7c-8a29-12888b98acb3/1080p/video.m3u8';
+
 
 const packages = [
   {
@@ -105,7 +108,7 @@ export default function Home() {
               Featured Work
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {videoIds.map((id) => (
+              {youtubeVideoIds.map((id) => (
                 <div
                   key={id}
                   className="aspect-[9/16] rounded-xl overflow-hidden shadow-2xl shadow-primary/20 transform hover:scale-105 transition-transform duration-300"
@@ -119,6 +122,12 @@ export default function Home() {
                   ></iframe>
                 </div>
               ))}
+               <div
+                  key={hlsVideoUrl}
+                  className="aspect-[9/16] rounded-xl overflow-hidden shadow-2xl shadow-primary/20 transform hover:scale-105 transition-transform duration-300 bg-black"
+                >
+                 <HlsPlayer src={hlsVideoUrl} />
+                </div>
             </div>
           </div>
         </section>
