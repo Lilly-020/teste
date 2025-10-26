@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import {
@@ -22,7 +22,9 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from '@/components/ui/carousel';
+import Autoplay from "embla-carousel-autoplay"
 import { useIsMobile } from '@/hooks/use-mobile';
 
 
@@ -91,11 +93,33 @@ const packages = [
 export default function Home() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
   const isMobile = useIsMobile();
+  const [carouselApi, setCarouselApi] = useState<CarouselApi>()
+  const [current, setCurrent] = useState(0)
+  const [count, setCount] = useState(0)
 
   const handlePlay = (videoUrl: string) => {
     setActiveVideo(current => current === videoUrl ? null : videoUrl);
   };
 
+  useEffect(() => {
+    if (!carouselApi) {
+      return
+    }
+
+    setCount(carouselApi.scrollSnapList().length)
+    setCurrent(carouselApi.selectedScrollSnap())
+
+    carouselApi.on("select", () => {
+      setCurrent(carouselApi.selectedScrollSnap())
+      // When carousel slide changes, reset the active video
+      setActiveVideo(null);
+    })
+  }, [carouselApi])
+
+  const scrollTo = useCallback(
+    (index: number) => carouselApi?.scrollTo(index),
+    [carouselApi]
+  );
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
@@ -137,31 +161,53 @@ export default function Home() {
               Featured Work
             </h2>
             {isMobile ? (
-              <Carousel
-                opts={{
-                  align: 'center',
-                  loop: true,
-                }}
-                className="w-full max-w-xs mx-auto"
-              >
-                <CarouselContent>
-                  {hlsVideos.map((video, index) => (
-                    <CarouselItem key={index}>
-                       <div
-                        className="aspect-[9/16] rounded-xl overflow-hidden shadow-2xl shadow-primary/20 bg-black"
-                      >
-                        <HlsPlayer
-                          src={video.url}
-                          isPlaying={activeVideo === video.url}
-                          onPlay={() => handlePlay(video.url)}
-                        />
-                      </div>
-                    </CarouselItem>
+              <div>
+                <Carousel
+                  setApi={setCarouselApi}
+                  opts={{
+                    align: 'center',
+                    loop: true,
+                  }}
+                  plugins={[
+                    Autoplay({
+                      delay: 5000,
+                      stopOnInteraction: true,
+                    }),
+                  ]}
+                  className="w-full max-w-xs mx-auto"
+                >
+                  <CarouselContent>
+                    {hlsVideos.map((video, index) => (
+                      <CarouselItem key={index}>
+                         <div
+                          className="aspect-[9/16] rounded-xl overflow-hidden shadow-2xl shadow-primary/20 bg-black"
+                        >
+                          <HlsPlayer
+                            src={video.url}
+                            isPlaying={activeVideo === video.url}
+                            onPlay={() => handlePlay(video.url)}
+                            isCurrentlyVisible={current === index}
+                          />
+                        </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                  <CarouselPrevious />
+                  <CarouselNext />
+                </Carousel>
+                <div className="py-2 flex justify-center gap-2">
+                  {hlsVideos.map((_, i) => (
+                    <button
+                      key={i}
+                      onClick={() => scrollTo(i)}
+                      className={`h-2 w-2 rounded-full transition-colors ${
+                        i === current ? 'bg-primary' : 'bg-primary/30'
+                      }`}
+                      aria-label={`Go to slide ${i + 1}`}
+                    />
                   ))}
-                </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
-              </Carousel>
+                </div>
+              </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {hlsVideos.map((video) => (
@@ -173,6 +219,7 @@ export default function Home() {
                       src={video.url}
                       isPlaying={activeVideo === video.url}
                       onPlay={() => handlePlay(video.url)}
+                      isCurrentlyVisible={true}
                     />
                   </div>
                 ))}
