@@ -16,6 +16,15 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle } from 'lucide-react';
 import HlsPlayer from '@/components/hls-player';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import { useIsMobile } from '@/hooks/use-mobile';
+
 
 const hlsVideos = [
   {
@@ -81,6 +90,7 @@ const packages = [
 
 export default function Home() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const isMobile = useIsMobile();
 
   const handlePlay = (videoUrl: string) => {
     setActiveVideo(current => current === videoUrl ? null : videoUrl);
@@ -126,20 +136,48 @@ export default function Home() {
             <h2 className="text-4xl font-bold text-center mb-12 font-headline">
               Featured Work
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {hlsVideos.map((video) => (
-                <div
-                  key={video.url}
-                  className="aspect-[9/16] rounded-xl overflow-hidden shadow-2xl shadow-primary/20 transform hover:scale-105 transition-transform duration-300 bg-black"
-                >
-                  <HlsPlayer
-                    src={video.url}
-                    isPlaying={activeVideo === video.url}
-                    onPlay={() => handlePlay(video.url)}
-                  />
-                </div>
-              ))}
-            </div>
+            {isMobile ? (
+              <Carousel
+                opts={{
+                  align: 'center',
+                  loop: true,
+                }}
+                className="w-full max-w-xs mx-auto"
+              >
+                <CarouselContent>
+                  {hlsVideos.map((video, index) => (
+                    <CarouselItem key={index}>
+                       <div
+                        className="aspect-[9/16] rounded-xl overflow-hidden shadow-2xl shadow-primary/20 bg-black"
+                      >
+                        <HlsPlayer
+                          src={video.url}
+                          isPlaying={activeVideo === video.url}
+                          onPlay={() => handlePlay(video.url)}
+                        />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious />
+                <CarouselNext />
+              </Carousel>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                {hlsVideos.map((video) => (
+                  <div
+                    key={video.url}
+                    className="aspect-[9/16] rounded-xl overflow-hidden shadow-2xl shadow-primary/20 transform hover:scale-105 transition-transform duration-300 bg-black"
+                  >
+                    <HlsPlayer
+                      src={video.url}
+                      isPlaying={activeVideo === video.url}
+                      onPlay={() => handlePlay(video.url)}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
