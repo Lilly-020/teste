@@ -20,8 +20,6 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
   type CarouselApi,
 } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay"
@@ -174,7 +172,7 @@ export default function Home() {
                       stopOnInteraction: true,
                     }),
                   ]}
-                  className="w-full max-w-xs mx-auto"
+                  className="w-full max-w-md mx-auto"
                 >
                   <CarouselContent>
                     {hlsVideos.map((video, index) => (
@@ -192,8 +190,6 @@ export default function Home() {
                       </CarouselItem>
                     ))}
                   </CarouselContent>
-                  <CarouselPrevious />
-                  <CarouselNext />
                 </Carousel>
                 <div className="py-2 flex justify-center items-center gap-2">
                   {hlsVideos.map((_, i) => (
