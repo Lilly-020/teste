@@ -195,13 +195,15 @@ export default function Home() {
                   <CarouselPrevious />
                   <CarouselNext />
                 </Carousel>
-                <div className="py-2 flex justify-center gap-2">
+                <div className="py-2 flex justify-center items-center gap-2">
                   {hlsVideos.map((_, i) => (
                     <button
                       key={i}
                       onClick={() => scrollTo(i)}
-                      className={`h-2 w-2 rounded-full transition-colors ${
-                        i === current ? 'bg-primary' : 'bg-primary/30'
+                      className={`rounded-full transition-all duration-300 ${
+                        i === current
+                          ? 'h-3 w-3 bg-primary'
+                          : 'h-2 w-2 bg-primary/30'
                       }`}
                       aria-label={`Go to slide ${i + 1}`}
                     />
