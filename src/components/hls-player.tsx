@@ -10,14 +10,15 @@ interface HlsPlayerProps {
   thumbnailUrl: string;
 }
 
+type PlayerState = 'idle' | 'playing' | 'paused' | 'ended';
+
 const HlsPlayer: React.FC<HlsPlayerProps> = ({ src, thumbnailUrl }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isInitialized, setIsInitialized] = useState(false);
   const hlsRef = useRef<Hls | null>(null);
+  const [playerState, setPlayerState] = useState<PlayerState>('idle');
 
   const initializePlayer = () => {
-    if (isInitialized || !videoRef.current) return;
+    if (playerState !== 'idle' || !videoRef.current) return;
 
     const videoElement = videoRef.current;
     if (Hls.isSupported()) {
@@ -26,64 +27,71 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({ src, thumbnailUrl }) => {
       hls.loadSource(src);
       hls.attachMedia(videoElement);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        setIsInitialized(true);
         videoElement.play().catch(console.error);
+        setPlayerState('playing');
       });
     } else if (videoElement.canPlayType('application/vnd.apple.mpegurl')) {
       videoElement.src = src;
       videoElement.addEventListener('loadedmetadata', () => {
-        setIsInitialized(true);
         videoElement.play().catch(console.error);
+        setPlayerState('playing');
       });
     }
   };
 
   const handleTogglePlay = () => {
     if (!videoRef.current) return;
-    
-    if (!isInitialized) {
-      setIsPlaying(true);
-      initializePlayer();
-    } else {
-      if (isPlaying) {
+
+    switch (playerState) {
+      case 'idle':
+      case 'ended':
+        initializePlayer();
+        break;
+      case 'playing':
         videoRef.current.pause();
-      } else {
+        break;
+      case 'paused':
         videoRef.current.play().catch(console.error);
-      }
-      setIsPlaying(!isPlaying);
+        break;
     }
   };
-  
-  // Effect to handle state changes from external controls if any (e.g. media keys)
+
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const onPlay = () => setIsPlaying(true);
-    const onPause = () => setIsPlaying(false);
+    const onPlay = () => setPlayerState('playing');
+    const onPause = () => setPlayerState('paused');
+    const onEnded = () => setPlayerState('ended');
 
     video.addEventListener('play', onPlay);
     video.addEventListener('pause', onPause);
+    video.addEventListener('ended', onEnded);
 
     return () => {
       video.removeEventListener('play', onPlay);
       video.removeEventListener('pause', onPause);
+      video.removeEventListener('ended', onEnded);
     };
-  }, [isInitialized]);
-  
+  }, []);
+
   useEffect(() => {
+    // Cleanup HLS instance on component unmount
     return () => {
       if (hlsRef.current) {
         hlsRef.current.destroy();
       }
     };
   }, []);
-
-  const showOverlay = !isPlaying;
+  
+  const showThumbnail = playerState === 'idle' || playerState === 'ended';
 
   return (
-    <div className="relative w-full h-full cursor-pointer" onClick={handleTogglePlay}>
-      {showOverlay && (
+    <div
+      className="relative w-full h-full cursor-pointer"
+      onClick={handleTogglePlay}
+    >
+      {showThumbnail && (
         <div className="absolute inset-0 flex items-center justify-center z-10">
           <Image
             src={thumbnailUrl}
@@ -96,10 +104,10 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({ src, thumbnailUrl }) => {
           <PlayCircle className="w-20 h-20 text-white/80 hover:text-white transition-colors" />
         </div>
       )}
-      {!showOverlay && (
-         <div className="absolute inset-0 flex items-center justify-center z-10 opacity-0 hover:opacity-100 transition-opacity duration-300 bg-black/40">
-           <PauseCircle className="w-20 h-20 text-white/80" />
-         </div>
+      {playerState === 'paused' && (
+        <div className="absolute inset-0 flex items-center justify-center z-10 opacity-0 hover:opacity-100 transition-opacity duration-300 bg-black/40">
+          <PauseCircle className="w-20 h-20 text-white/80" />
+        </div>
       )}
       <video
         ref={videoRef}
