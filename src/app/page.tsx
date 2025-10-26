@@ -20,15 +20,12 @@ import HlsPlayer from '@/components/hls-player';
 const hlsVideos = [
   {
     url: 'https://stream.cakto.com.br/dbae0c2c-f91a-41c6-a4d1-92e7c7e36871/1080p/video.m3u8',
-    thumbnailUrl: 'https://picsum.photos/seed/1/450/800',
   },
   {
     url: 'https://stream.cakto.com.br/b82d196b-4867-4f75-b9a1-b41405280abc/1080p/video.m3u8',
-    thumbnailUrl: 'https://picsum.photos/seed/2/450/800',
   },
   {
     url: 'https://stream.cakto.com.br/ec35484b-fcd5-4c7c-8a29-12888b98acb3/1080p/video.m3u8',
-    thumbnailUrl: 'https://picsum.photos/seed/3/450/800',
   },
 ];
 
@@ -137,7 +134,6 @@ export default function Home() {
                 >
                   <HlsPlayer
                     src={video.url}
-                    thumbnailUrl={video.thumbnailUrl}
                     isPlaying={activeVideo === video.url}
                     onPlay={() => handlePlay(video.url)}
                   />
