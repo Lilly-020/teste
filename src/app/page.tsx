@@ -13,8 +13,8 @@ import { Badge } from '@/components/ui/badge';
 import { CheckCircle } from 'lucide-react';
 import HlsPlayer from '@/components/hls-player';
 
-const youtubeVideoIds = ['unhByMH9okE'];
 const hlsVideoUrls = [
+  'https://stream.cakto.com.br/dbae0c2c-f91a-41c6-a4d1-92e7c7e36871/1080p/video.m3u8',
   'https://stream.cakto.com.br/b82d196b-4867-4f75-b9a1-b41405280abc/1080p/video.m3u8',
   'https://stream.cakto.com.br/ec35484b-fcd5-4c7c-8a29-12888b98acb3/1080p/video.m3u8',
 ];
@@ -110,20 +110,6 @@ export default function Home() {
               Featured Work
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {youtubeVideoIds.map((id) => (
-                <div
-                  key={id}
-                  className="aspect-[9/16] rounded-xl overflow-hidden shadow-2xl shadow-primary/20 transform hover:scale-105 transition-transform duration-300"
-                >
-                  <iframe
-                    className="w-full h-full"
-                    src={`https://www.youtube.com/embed/${id}`}
-                    title="YouTube video player"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  ></iframe>
-                </div>
-              ))}
               {hlsVideoUrls.map((url) => (
                 <div
                   key={url}
