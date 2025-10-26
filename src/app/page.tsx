@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle } from 'lucide-react';
 
-const videoIds = ['M-K7m_L3g0I', 'w3h54A0i5kY', '8XkFREU0d5Y'];
+const videoIds = ['unhByMH9okE', 'uw9k35bh-CA', 'ma8L2r5_TmQ'];
 
 const packages = [
   {
