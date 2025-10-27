@@ -5,10 +5,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import Hls from 'hls.js';
 import { PlayCircle, PauseCircle } from 'lucide-react';
 
+type PlayerState = 'looping' | 'playing' | 'paused';
+
 interface HlsPlayerProps {
   src: string;
-  isPlaying: boolean;
-  onPlay: () => void;
+  isPlaying: boolean; // Is this the "active" video selected by the user?
+  onPlay: () => void; // Function to set this as the active video
   isCurrentlyVisible: boolean;
 }
 
@@ -20,8 +22,9 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const hlsRef = useRef<Hls | null>(null);
-  const [isPausedByUser, setIsPausedByUser] = useState(false);
+  const [playerState, setPlayerState] = useState<PlayerState>('looping');
 
+  // Effect to initialize HLS.js
   useEffect(() => {
     const videoElement = videoRef.current;
     if (!videoElement) return;
@@ -39,13 +42,47 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
     }
   }, [src]);
 
+  // Effect to handle state changes (looping, playing, paused)
+  useEffect(() => {
+    const videoElement = videoRef.current;
+    if (!videoElement) return;
+
+    // This effect runs when isPlaying prop changes or playerState changes
+    if (isPlaying) {
+      // This is the active video
+      if (playerState === 'playing') {
+        videoElement.loop = false;
+        videoElement.muted = false;
+        videoElement.play().catch(console.error);
+      } else if (playerState === 'paused') {
+        videoElement.pause();
+      } else { // 'looping'
+        // If it was just selected, change state to 'playing'
+        setPlayerState('playing');
+        videoElement.currentTime = 0; // Start from beginning
+      }
+    } else {
+      // This is not the active video, so it should be in loop mode.
+      setPlayerState('looping');
+      videoElement.loop = true;
+      videoElement.muted = true;
+      if (isCurrentlyVisible) {
+        videoElement.play().catch(console.error);
+      } else {
+        videoElement.pause();
+      }
+    }
+  }, [isPlaying, playerState, isCurrentlyVisible, src]);
+  
+  // Effect to detect when the video ends
   useEffect(() => {
     const videoElement = videoRef.current;
     if (!videoElement) return;
 
     const handleVideoEnd = () => {
+      // When video finishes, call onPlay to reset it to inactive (looping) state
       if (isPlaying) {
-        onPlay(); // Toggles isPlaying to false, returns to loop
+        onPlay();
       }
     };
 
@@ -56,58 +93,24 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
   }, [isPlaying, onPlay]);
 
 
-  useEffect(() => {
-    const videoElement = videoRef.current;
-    if (!videoElement) return;
-    
-    // Reset pause state when isPlaying changes from parent
-    if (isPlaying) {
-      setIsPausedByUser(false);
-    }
-    
-    if (isPlaying && !isPausedByUser) {
-      // Play with sound
-      videoElement.loop = false;
-      videoElement.muted = false;
-      if (videoElement.currentTime === 0) {
-        // Only reset time if we're starting fresh
-        videoElement.currentTime = 0;
-      }
-      videoElement.play().catch(console.error);
-    } else if (isPlaying && isPausedByUser) {
-        // Paused by user
-        videoElement.pause();
-    } else {
-      // Default state: looping thumbnail (isPlaying is false)
-      setIsPausedByUser(false);
-      videoElement.loop = true;
-      videoElement.muted = true;
-      if (isCurrentlyVisible) {
-        videoElement.play().catch(console.error);
-      } else {
-        videoElement.pause();
-      }
-    }
-  }, [isPlaying, isPausedByUser, isCurrentlyVisible, src]);
-
-
-  const handleTogglePlay = () => {
+  const handlePlayerClick = () => {
     if (!isPlaying) {
-      // If in loop mode, trigger main play
+      // If it's looping and user clicks, make it the active video.
+      // The `onPlay` call will trigger the effect to set state to 'playing'.
       onPlay();
     } else {
-      // If already playing, toggle pause state
-      setIsPausedByUser(current => !current);
+      // If it's already the active video, toggle between playing and paused.
+      setPlayerState(currentState => currentState === 'playing' ? 'paused' : 'playing');
     }
   };
-  
-  const showPlayOverlay = !isPlaying || isPausedByUser;
-  const showHoverPauseIcon = isPlaying && !isPausedByUser;
+
+  const showPlayOverlay = playerState === 'looping' || playerState === 'paused';
+  const showHoverPauseIcon = playerState === 'playing';
 
   return (
     <div
       className="relative w-full h-full cursor-pointer bg-black"
-      onClick={handleTogglePlay}
+      onClick={handlePlayerClick}
     >
       {showPlayOverlay && (
         <div className="absolute inset-0 flex items-center justify-center z-10 bg-black/30">
