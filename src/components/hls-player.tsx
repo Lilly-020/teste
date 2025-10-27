@@ -100,7 +100,14 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
       onPlay();
     } else {
       // If it's already the active video, toggle between playing and paused.
-      setPlayerState(currentState => currentState === 'playing' ? 'paused' : 'playing');
+      setPlayerState(currentState => {
+        const nextState = currentState === 'playing' ? 'paused' : 'playing';
+        // If we're pausing, we also need to inform the parent.
+        if (nextState === 'paused') {
+            onPlay();
+        }
+        return nextState;
+      });
     }
   };
 
@@ -127,6 +134,7 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
         className="w-full h-full"
         style={{ objectFit: 'cover' }}
         playsInline
+        src={src} // Add src here to help identify in page.tsx
       />
     </div>
   );

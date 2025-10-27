@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import {
@@ -93,19 +93,20 @@ export default function Home() {
   const isMobile = useIsMobile();
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
-  const [autoplayPlugin, setAutoplayPlugin] = useState(() => Autoplay({ delay: 1700, stopOnInteraction: false }));
-  
-  const [isInteracting, setIsInteracting] = useState(false);
-  const [wasVideoActiveOnInteractionStart, setWasVideoActiveOnInteractionStart] = useState(false);
-  
+  const autoplayPlugin = useRef(
+    Autoplay({ delay: 1700, stopOnInteraction: true })
+  );
+
   const handlePlay = (videoUrl: string) => {
     setActiveVideo(current => {
       const newActiveVideo = current === videoUrl ? null : videoUrl;
       if (newActiveVideo) {
-        autoplayPlugin.stop();
+        autoplayPlugin.current.stop();
       } else {
-        // This is called when video ends, so restart autoplay
-        autoplayPlugin.play();
+        const videoElement = document.querySelector(`video[src="${videoUrl}"]`) as HTMLVideoElement;
+        if (!videoElement || videoElement.ended) {
+           autoplayPlugin.current.play();
+        }
       }
       return newActiveVideo;
     });
@@ -116,39 +117,20 @@ export default function Home() {
       return
     }
 
-    const onPointerDown = () => {
-      setIsInteracting(true);
-      if (activeVideo) {
-          setWasVideoActiveOnInteractionStart(true);
-          autoplayPlugin.stop();
-      }
-    };
-
-    const onPointerUp = () => {
-        setIsInteracting(false);
-        // If the user was dragging while a video was playing, stop it and restart autoplay.
-        if (wasVideoActiveOnInteractionStart) {
-            setActiveVideo(null);
-            autoplayPlugin.play();
-        }
-        setWasVideoActiveOnInteractionStart(false);
-    };
-    
     const onSelect = () => {
-      setCurrent(carouselApi.selectedScrollSnap());
-    };
-
+      setCurrent(carouselApi.selectedScrollSnap())
+      if (activeVideo) {
+        setActiveVideo(null);
+        autoplayPlugin.current.play();
+      }
+    }
+    
     carouselApi.on("select", onSelect);
-    carouselApi.on("pointerDown", onPointerDown);
-    carouselApi.on("pointerUp", onPointerUp);
-
 
     return () => {
       carouselApi.off("select", onSelect);
-      carouselApi.off("pointerDown", onPointerDown);
-      carouselApi.off("pointerUp", onPointerUp);
     }
-  }, [carouselApi, autoplayPlugin, activeVideo, wasVideoActiveOnInteractionStart])
+  }, [carouselApi, activeVideo])
 
 
   const scrollTo = useCallback(
@@ -224,7 +206,7 @@ export default function Home() {
                     align: 'center',
                     loop: true,
                   }}
-                  plugins={[autoplayPlugin]}
+                  plugins={[autoplayPlugin.current]}
                   className="w-full max-w-lg mx-auto"
                 >
                   <CarouselContent>
