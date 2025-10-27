@@ -193,24 +193,32 @@ export default function Home() {
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12 flex flex-col items-center">
-              <div className="px-4">
-                <h2 className="text-3xl sm:text-4xl font-bold font-headline mb-4">
-                  Conheça
-                  <br />
-                  Nossos
-                  <br />
-                  Projetos
+            {isMobile ? (
+                 <h2 className="text-4xl font-bold font-headline mb-4 relative inline-block">
+                    <span className="animate-pulse bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent bg-[200%_auto]">
+                        Nossos Projetos
+                    </span>
                 </h2>
-                <p className="text-base sm:text-lg text-muted-foreground">
-                  De startups a grandes corporações, damos vida
-                  <br />a ideias com vídeos que engajam e convertem.
-                  <br />
-                  Veja como podemos impulsionar sua marca.
-                </p>
-              </div>
-              <div className="mt-6 flex justify-center">
-                <ArrowDown className="h-8 w-8 text-primary animate-bounce" />
-              </div>
+            ) : (
+                <div className="px-4">
+                    <h2 className="text-3xl sm:text-4xl font-bold font-headline mb-4">
+                        Conheça
+                        <br />
+                        Nossos
+                        <br />
+                        Projetos
+                    </h2>
+                    <p className="text-base sm:text-lg text-muted-foreground">
+                        De startups a grandes corporações, damos vida
+                        <br />a ideias com vídeos que engajam e convertem.
+                        <br />
+                        Veja como podemos impulsionar sua marca.
+                    </p>
+                    <div className="mt-6 flex justify-center">
+                        <ArrowDown className="h-8 w-8 text-primary animate-bounce" />
+                    </div>
+                </div>
+            )}
             </div>
             {isMobile ? (
               <div>
