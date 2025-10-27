@@ -196,7 +196,7 @@ export default function Home() {
               <h2 className="text-3xl sm:text-4xl font-bold font-headline mb-4">
                 Conheça Nossos Projetos
               </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg">
+              <p className="mx-auto text-base sm:text-lg">
                 De startups a grandes corporações, damos vida a ideias com vídeos que engajam e convertem. Veja como podemos impulsionar sua marca.
               </p>
               <div className="mt-6 flex justify-center">
