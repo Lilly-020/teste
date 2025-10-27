@@ -24,6 +24,8 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay"
 import { useIsMobile } from '@/hooks/use-mobile';
+import { useIntersectionObserver } from '@/hooks/use-intersection-observer';
+import { cn } from '@/lib/utils';
 
 
 const hlsVideos = [
@@ -99,6 +101,11 @@ export default function Home() {
   const autoplayPlugin = useRef(
     Autoplay({ delay: 1700, stopOnInteraction: true })
   );
+
+  const packagesRef = useRef<HTMLDivElement>(null);
+  const packagesEntry = useIntersectionObserver(packagesRef, { threshold: 0.1 });
+  const packagesVisible = !!packagesEntry?.isIntersecting;
+
 
   const handlePlay = (videoUrl: string) => {
     setActiveVideo(current => {
@@ -260,7 +267,8 @@ export default function Home() {
 
         <section
           id="packages"
-          className="py-16 sm:py-24 bg-card/50 animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-500"
+          ref={packagesRef}
+          className={cn("py-16 sm:py-24 bg-card/50", isMobile ? "transition-all duration-700" : "animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-500", isMobile && !packagesVisible && "opacity-0")}
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-4xl font-bold text-center mb-4 font-headline">
@@ -270,14 +278,19 @@ export default function Home() {
               Escolha o plano perfeito para elevar seu conteúdo. Quanto mais vídeos, maior o desconto por unidade!
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-start">
-              {packages.map((pkg) => (
+              {packages.map((pkg, i) => (
                 <Card
                   key={pkg.name}
-                  className={`flex flex-col h-full ${
+                  className={cn(`flex flex-col h-full`,
                     pkg.popular
                       ? 'border-primary ring-2 ring-primary shadow-lg shadow-primary/20'
-                      : ''
-                  }`}
+                      : '',
+                      isMobile && 'transition-all duration-500 ease-out',
+                      isMobile && !packagesVisible && 'opacity-0 translate-y-4',
+                      isMobile && packagesVisible && i === 0 && 'delay-100 animate-in slide-in-from-left-10',
+                      isMobile && packagesVisible && i === 1 && 'delay-200 animate-in fade-in',
+                      isMobile && packagesVisible && i === 2 && 'delay-300 animate-in slide-in-from-right-10'
+                  )}
                 >
                   {pkg.popular && (
                     <div className='relative w-full flex justify-center'>
@@ -344,5 +357,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
