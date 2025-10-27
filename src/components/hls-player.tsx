@@ -20,7 +20,7 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const hlsRef = useRef<Hls | null>(null);
-  const [showOverlay, setShowOverlay] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     const videoElement = videoRef.current;
@@ -41,32 +41,37 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
     if (!videoElement) return;
 
     const handleVideoEnd = () => {
-      // When the video ends, call onPlay which will toggle it off and go back to loop
       if (isPlaying) {
-        onPlay();
+        onPlay(); // Toggles isPlaying to false, returns to loop
       }
     };
 
     videoElement.addEventListener('ended', handleVideoEnd);
-
     return () => {
       videoElement.removeEventListener('ended', handleVideoEnd);
     };
   }, [isPlaying, onPlay]);
 
-
   useEffect(() => {
     const videoElement = videoRef.current;
     if (!videoElement) return;
 
-    if (isPlaying && isCurrentlyVisible) {
-      setShowOverlay(false);
+    if (isPlaying && !isPaused && isCurrentlyVisible) {
+      // Play with sound
       videoElement.loop = false;
-      videoElement.muted = false; // <<< THIS IS THE FIX
-      videoElement.currentTime = 0;
-      videoElement.play().catch(console.error);
+      videoElement.muted = false;
+      if (videoElement.currentTime > 0) {
+        videoElement.play().catch(console.error);
+      } else {
+        videoElement.currentTime = 0;
+        videoElement.play().catch(console.error);
+      }
+    } else if (isPaused) {
+      // Manually paused by user
+      videoElement.pause();
     } else {
-      setShowOverlay(true);
+      // Default state: looping thumbnail
+      setIsPaused(false);
       videoElement.loop = true;
       videoElement.muted = true;
       if (isCurrentlyVisible) {
@@ -75,47 +80,33 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
         videoElement.pause();
       }
     }
-  }, [isPlaying, isCurrentlyVisible, src]);
+  }, [isPlaying, isPaused, isCurrentlyVisible, src]);
 
   const handleTogglePlay = () => {
-    onPlay();
+    if (isPlaying) {
+      // If it's playing, toggle the paused state
+      setIsPaused(current => !current);
+    } else {
+      // If it's not playing (in loop mode), start playing with sound
+      setIsPaused(false);
+      onPlay();
+    }
   };
   
-  const handlePause = () => {
-    const videoElement = videoRef.current;
-    if (videoElement) {
-      if (isPlaying) {
-        videoElement.pause();
-        setShowOverlay(true); 
-      }
-    }
-  }
-
-  const handlePlay = () => {
-    const videoElement = videoRef.current;
-    if (videoElement) {
-       if(!isPlaying) {
-         onPlay();
-       } else {
-        videoElement.play().catch(console.error);
-        setShowOverlay(false);
-       }
-    }
-  }
-
-  const showPauseIcon = isPlaying && !showOverlay;
+  const showPlayOverlay = !isPlaying || isPaused;
+  const showHoverPauseIcon = isPlaying && !isPaused;
 
   return (
     <div
       className="relative w-full h-full cursor-pointer bg-black"
-      onClick={isPlaying ? handlePause : handlePlay}
+      onClick={handleTogglePlay}
     >
-      {showOverlay && (
+      {showPlayOverlay && (
         <div className="absolute inset-0 flex items-center justify-center z-10 bg-black/30">
           <PlayCircle className="w-20 h-20 text-white/80 hover:text-white transition-colors" />
         </div>
       )}
-      {showPauseIcon && (
+      {showHoverPauseIcon && (
          <div className="absolute inset-0 flex items-center justify-center z-10 bg-transparent opacity-0 hover:opacity-100 transition-opacity duration-300">
           <PauseCircle className="w-20 h-20 text-white/80" />
         </div>
