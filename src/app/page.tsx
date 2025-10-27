@@ -305,7 +305,7 @@ export default function Home() {
                             Nosso Preço:
                           </span>
                           <p className="text-5xl font-bold text-green-500">R${pkg.price}</p>
-                          <p className="text-sm text-muted-foreground mt-1">ou 12x R${(pkg.price / 12).toFixed(2).replace('.',',')}</p>
+                          <p className="text-sm text-muted-foreground mt-1">ou em até 12x no cartão</p>
                         </div>
                     </div>
                     <CardDescription>
@@ -344,3 +344,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
