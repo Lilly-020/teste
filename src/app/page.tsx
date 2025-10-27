@@ -195,21 +195,24 @@ export default function Home() {
             <div className="text-center mb-12 flex flex-col items-center">
             {isMobile ? (
                 <div className="flex flex-col items-center gap-4">
-                   <h2 className="text-4xl font-bold font-headline mb-2 animate-pulse">
+                   <h2 className="text-3xl font-bold font-headline mb-2 animate-pulse">
                       Nossos Projetos
                   </h2>
                   <ArrowDown className="h-8 w-8 text-primary animate-bounce" />
                 </div>
             ) : (
-                <div className="px-4">
-                    <h2 className="text-3xl sm:text-4xl font-bold font-headline mb-4">
-                        Conheça Nossos Projetos
-                    </h2>
-                    <p className="text-base sm:text-lg text-muted-foreground">
-                        De startups a grandes corporações, damos vida a ideias com vídeos que
-                        <br />
-                        engajam e convertem. Veja como podemos impulsionar sua marca.
-                    </p>
+                <div className="flex flex-col items-center gap-4">
+                  <div className="px-4">
+                      <h2 className="text-3xl sm:text-4xl font-bold font-headline mb-4">
+                          Conheça Nossos Projetos
+                      </h2>
+                      <p className="text-base sm:text-lg text-muted-foreground">
+                          De startups a grandes corporações, damos vida a ideias com vídeos que
+                          <br />
+                          engajam e convertem. Veja como podemos impulsionar sua marca.
+                      </p>
+                  </div>
+                  <ArrowDown className="h-8 w-8 text-primary animate-bounce" />
                 </div>
             )}
             </div>
