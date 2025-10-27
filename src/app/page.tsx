@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle, ArrowDown } from 'lucide-react';
+import { CheckCircle, ArrowDown, Crown } from 'lucide-react';
 import HlsPlayer from '@/components/hls-player';
 import {
   Carousel,
@@ -101,7 +101,17 @@ export default function Home() {
   );
 
   const handlePlay = (videoUrl: string) => {
-    setActiveVideo(current => current === videoUrl ? null : videoUrl);
+    setActiveVideo(current => {
+      // If the currently active video is clicked again, we want to pause it.
+      // But instead of setting it to null, we just change the state of the active video
+      // The HLSPlayer component will handle the pause logic.
+      // For a new video, we set it as active.
+      if (current === videoUrl) {
+          // This logic is now handled inside HlsPlayer, so just toggle active state
+          return null;
+      }
+      return videoUrl;
+  });
   };
 
   useEffect(() => {
@@ -270,7 +280,8 @@ export default function Home() {
                   }`}
                 >
                   {pkg.popular && (
-                    <Badge className="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2">
+                    <Badge className="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 flex items-center gap-2">
+                      <Crown className="h-4 w-4" />
                       Mais Popular
                     </Badge>
                   )}
