@@ -47,7 +47,7 @@ const packages = [
     pricePerVideo: 98.5,
     features: [
       '2 Vídeos em Alta Qualidade',
-      'Até 15 segundos cada',
+      'Até 30 segundos cada',
       '2 Rodadas de Revisão',
       'Entrega Padrão',
     ],
@@ -62,7 +62,7 @@ const packages = [
     pricePerVideo: 74.25,
     features: [
       '4 Vídeos em Alta Qualidade',
-      'Até 30 segundos cada',
+      'Até 60 segundos cada',
       '4 Rodadas de Revisão',
       'Entrega Expressa',
       'Arquivos Fonte Inclusos',
@@ -78,7 +78,7 @@ const packages = [
     pricePerVideo: 66.17,
     features: [
       '6 Vídeos em Alta Qualidade',
-      'Até 60 segundos cada',
+      'Até 90 segundos cada',
       'Revisões Ilimitadas',
       'Suporte Prioritário',
       'Arquivos Fonte Inclusos',
@@ -102,8 +102,6 @@ export default function Home() {
       const newActiveVideo = current === videoUrl ? null : videoUrl;
       if (newActiveVideo) {
         autoplayPlugin.current.stop();
-      } else {
-         autoplayPlugin.current.play();
       }
       return newActiveVideo;
     });
