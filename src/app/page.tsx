@@ -263,7 +263,7 @@ export default function Home() {
               {packages.map((pkg) => (
                 <Card
                   key={pkg.name}
-                  className={`relative flex flex-col h-full overflow-hidden ${
+                  className={`relative flex flex-col h-full ${
                     pkg.popular
                       ? 'border-primary ring-2 ring-primary shadow-lg shadow-primary/20'
                       : ''
