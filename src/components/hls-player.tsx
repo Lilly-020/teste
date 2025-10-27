@@ -31,22 +31,17 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
       hlsRef.current = hls;
       hls.loadSource(src);
       hls.attachMedia(videoElement);
-      hls.on(Hls.Events.MEDIA_ATTACHED, () => {
-        videoElement.muted = true;
-        videoElement.loop = true;
-        videoElement.play().catch(() => {});
-      });
     } else if (videoElement.canPlayType('application/vnd.apple.mpegurl')) {
       videoElement.src = src;
-      videoElement.addEventListener('loadedmetadata', () => {
-        videoElement.muted = true;
-        videoElement.loop = true;
-        videoElement.play().catch(() => {});
-      });
     }
+  }, [src]);
+
+  useEffect(() => {
+    const videoElement = videoRef.current;
+    if (!videoElement) return;
 
     const handleVideoEnd = () => {
-      // When the video ends, call onPlay which will toggle it off
+      // When the video ends, call onPlay which will toggle it off and go back to loop
       if (isPlaying) {
         onPlay();
       }
@@ -55,12 +50,10 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
     videoElement.addEventListener('ended', handleVideoEnd);
 
     return () => {
-      if (hlsRef.current) {
-        hlsRef.current.destroy();
-      }
       videoElement.removeEventListener('ended', handleVideoEnd);
     };
-  }, [src, isPlaying, onPlay]);
+  }, [isPlaying, onPlay]);
+
 
   useEffect(() => {
     const videoElement = videoRef.current;
@@ -69,7 +62,7 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
     if (isPlaying && isCurrentlyVisible) {
       setShowOverlay(false);
       videoElement.loop = false;
-      videoElement.muted = false;
+      videoElement.muted = false; // <<< THIS IS THE FIX
       videoElement.currentTime = 0;
       videoElement.play().catch(console.error);
     } else {
