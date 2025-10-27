@@ -45,7 +45,7 @@ const packages = [
     videos: 2,
     price: 197,
     pricePerVideo: 98.5,
-    marketPricePerVideo: 150,
+    marketPrice: 300,
     features: [
       '2 Vídeos em Alta Qualidade',
       'Até 30 segundos cada',
@@ -61,7 +61,7 @@ const packages = [
     videos: 4,
     price: 297,
     pricePerVideo: 74.25,
-    marketPricePerVideo: 150,
+    marketPrice: 600,
     features: [
       '4 Vídeos em Alta Qualidade',
       'Até 60 segundos cada',
@@ -78,7 +78,7 @@ const packages = [
     videos: 6,
     price: 397,
     pricePerVideo: 66.17,
-    marketPricePerVideo: 150,
+    marketPrice: 900,
     features: [
       '6 Vídeos em Alta Qualidade',
       'Até 90 segundos cada',
@@ -101,13 +101,7 @@ export default function Home() {
   );
 
   const handlePlay = (videoUrl: string) => {
-    setActiveVideo(current => {
-      const newActiveVideo = current === videoUrl ? null : videoUrl;
-      if (newActiveVideo) {
-        autoplayPlugin.current.stop();
-      }
-      return newActiveVideo;
-    });
+    setActiveVideo(current => current === videoUrl ? null : videoUrl);
   };
 
   useEffect(() => {
@@ -117,9 +111,8 @@ export default function Home() {
 
     const onSelect = () => {
       setCurrent(carouselApi.selectedScrollSnap());
-       if (activeVideo) {
-         setActiveVideo(null); // Stop any playing video when carousel changes
-       }
+      // Stop any playing video when carousel changes
+      setActiveVideo(null); 
     };
     
     carouselApi.on("select", onSelect);
@@ -127,7 +120,7 @@ export default function Home() {
     return () => {
       carouselApi.off("select", onSelect);
     };
-  }, [carouselApi, activeVideo])
+  }, [carouselApi])
 
 
   const scrollTo = useCallback(
@@ -179,18 +172,16 @@ export default function Home() {
                   <ArrowDown className="h-8 w-8 text-primary animate-bounce" />
                 </div>
             ) : (
-                <div className="flex flex-col items-center gap-4">
-                  <div className="px-4">
-                      <h2 className="text-3xl sm:text-4xl font-bold font-headline mb-4">
-                          Conheça Nossos Projetos
-                      </h2>
-                      <p className="text-base sm:text-lg text-muted-foreground">
-                          De startups a grandes corporações, damos vida a ideias com vídeos que
-                          <br />
-                          engajam e convertem. Veja como podemos impulsionar sua marca.
-                      </p>
-                  </div>
-                  <ArrowDown className="h-8 w-8 text-primary animate-bounce" />
+                <div className="flex flex-col items-center gap-4 px-4">
+                    <h2 className="text-4xl font-bold font-headline mb-4">
+                        Conheça Nossos Projetos
+                    </h2>
+                    <p className="text-lg text-muted-foreground">
+                        De startups a grandes corporações, damos vida a ideias com vídeos que
+                        <br />
+                        engajam e convertem. Veja como podemos impulsionar sua marca.
+                    </p>
+                    <ArrowDown className="h-8 w-8 text-primary animate-bounce" />
                 </div>
             )}
             </div>
@@ -287,13 +278,13 @@ export default function Home() {
                     <CardTitle className="text-2xl font-headline">
                       {pkg.name}
                     </CardTitle>
-                    <p className="text-4xl font-bold pt-4">R${pkg.price}</p>
+                    <div className='flex flex-col items-center'>
+                      <span className="text-xl font-medium text-muted-foreground line-through">R${pkg.marketPrice}</span>
+                      <p className="text-5xl font-bold">R${pkg.price}</p>
+                    </div>
                     <CardDescription>
                       {pkg.videos} vídeos por R${pkg.pricePerVideo.toFixed(2).replace('.',',')}{' '}
                       cada
-                    </CardDescription>
-                     <CardDescription className="text-xs text-green-400">
-                      (Preço de mercado: R${pkg.marketPricePerVideo.toFixed(2).replace('.',',')})
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex-1">
