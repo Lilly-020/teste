@@ -278,9 +278,18 @@ export default function Home() {
                     <CardTitle className="text-2xl font-headline">
                       {pkg.name}
                     </CardTitle>
-                    <div className='flex flex-col items-center'>
-                      <span className="text-xl font-medium text-muted-foreground line-through">R${pkg.marketPrice}</span>
-                      <p className="text-5xl font-bold">R${pkg.price}</p>
+                    <div className='flex flex-col items-center space-y-2'>
+                        <div>
+                          <span className="text-lg font-medium text-red-500 line-through">
+                            Preço Concorrência: R${pkg.marketPrice}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-lg font-medium text-green-500">
+                            Nosso Preço:
+                          </span>
+                          <p className="text-5xl font-bold text-green-500">R${pkg.price}</p>
+                        </div>
                     </div>
                     <CardDescription>
                       {pkg.videos} vídeos por R${pkg.pricePerVideo.toFixed(2).replace('.',',')}{' '}
