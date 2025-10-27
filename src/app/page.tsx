@@ -94,7 +94,7 @@ export default function Home() {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const [count, setCount] = useState(0)
-  const [autoplayPlugin, setAutoplayPlugin] = useState(() => Autoplay({ delay: 3000, stopOnInteraction: true }));
+  const [autoplayPlugin, setAutoplayPlugin] = useState(() => Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true }));
 
   const handlePlay = (videoUrl: string) => {
     setActiveVideo(current => {
@@ -102,6 +102,7 @@ export default function Home() {
       if (newActiveVideo) {
         autoplayPlugin.stop();
       } else {
+        // This is called when video ends, so restart autoplay
         autoplayPlugin.play();
       }
       return newActiveVideo;
@@ -116,12 +117,27 @@ export default function Home() {
     setCount(carouselApi.scrollSnapList().length)
     setCurrent(carouselApi.selectedScrollSnap())
 
-    carouselApi.on("select", () => {
+    const onSelect = () => {
       setCurrent(carouselApi.selectedScrollSnap())
       // When carousel slide changes, reset the active video
       setActiveVideo(null);
-    })
-  }, [carouselApi])
+    };
+
+    const onDrag = () => {
+      // If user drags, we should reset active video and restart autoplay
+      setActiveVideo(null);
+      autoplayPlugin.play();
+    }
+
+    carouselApi.on("select", onSelect)
+    carouselApi.on("dragEnd", onDrag)
+
+    return () => {
+      carouselApi.off("select", onSelect);
+      carouselApi.off("dragEnd", onDrag);
+    }
+
+  }, [carouselApi, autoplayPlugin])
 
   const scrollTo = useCallback(
     (index: number) => carouselApi?.scrollTo(index),
