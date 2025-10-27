@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import {
@@ -268,7 +268,7 @@ export default function Home() {
         <section
           id="packages"
           ref={packagesRef}
-          className={cn("py-16 sm:py-24 bg-card/50", isMobile ? "transition-all duration-700" : "animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-500", isMobile && !packagesVisible && "opacity-0")}
+          className={cn("py-16 sm:py-24 bg-card/50 transition-opacity duration-500", isMobile && !packagesVisible && "opacity-0")}
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-4xl font-bold text-center mb-4 font-headline">
@@ -281,16 +281,15 @@ export default function Home() {
               {packages.map((pkg, i) => (
                 <Card
                   key={pkg.name}
-                  className={cn(`flex flex-col h-full`,
-                    pkg.popular
-                      ? 'border-primary ring-2 ring-primary shadow-lg shadow-primary/20'
-                      : '',
-                      isMobile && 'transition-all',
-                      isMobile && !packagesVisible && 'opacity-0 translate-y-4',
-                      isMobile && packagesVisible && i === 0 && 'duration-1000 delay-200 animate-in slide-in-from-left-10',
-                      isMobile && packagesVisible && i === 1 && 'duration-1000 delay-400 animate-in fade-in',
-                      isMobile && packagesVisible && i === 2 && 'duration-1000 delay-600 animate-in slide-in-from-right-10'
+                  className={cn(`flex flex-col h-full overflow-hidden`,
+                    pkg.popular ? 'border-primary ring-2 ring-primary shadow-lg shadow-primary/20' : '',
+                    isMobile ? 'transition-opacity duration-700' : 'animate-in fade-in-0 slide-in-from-bottom-10 duration-1000',
+                    isMobile && !packagesVisible ? 'opacity-0' : 'opacity-100',
+                    `delay-${i * 200}`
                   )}
+                  style={{
+                    animationDelay: isMobile ? '0ms' : `${200 + i * 150}ms`
+                  }}
                 >
                   {pkg.popular && (
                     <div className='relative w-full flex justify-center'>
@@ -300,11 +299,11 @@ export default function Home() {
                       </Badge>
                     </div>
                   )}
-                  <CardHeader className="text-center pt-10">
+                  <CardHeader className={cn("text-center pt-10 transition-all", isMobile && !packagesVisible && "opacity-0", isMobile && packagesVisible && "animate-in fade-in delay-300 duration-500")}>
                     <CardTitle className="text-2xl font-headline">
                       {pkg.name}
                     </CardTitle>
-                    <div className='flex flex-col items-center space-y-4'>
+                    <div className={cn('flex flex-col items-center space-y-4 transition-all', isMobile && !packagesVisible && "opacity-0", isMobile && packagesVisible && "animate-in slide-in-from-bottom-5 delay-400 duration-500")}>
                         <div>
                           <span className="text-md font-medium text-muted-foreground">
                             Preço Concorrência:
@@ -328,8 +327,12 @@ export default function Home() {
                   </CardHeader>
                   <CardContent className="flex-1">
                     <ul className="space-y-3 text-sm">
-                      {pkg.features.map((feature) => (
-                        <li key={feature} className="flex items-center">
+                      {pkg.features.map((feature, featureIndex) => (
+                        <li key={feature} className={cn("flex items-center transition-all", isMobile && !packagesVisible && "opacity-0", isMobile && packagesVisible && "animate-in slide-in-from-bottom-5 duration-500")}
+                        style={{
+                          animationDelay: `${600 + featureIndex * 100}ms`
+                        }}
+                        >
                           <CheckCircle className="h-4 w-4 mr-2 text-primary" />
                           <span className="text-muted-foreground">
                             {feature}
@@ -338,7 +341,7 @@ export default function Home() {
                       ))}
                     </ul>
                   </CardContent>
-                  <CardFooter>
+                  <CardFooter className={cn("transition-all", isMobile && !packagesVisible && "opacity-0", isMobile && packagesVisible && "animate-in slide-in-from-bottom-5 delay-1000 duration-500")}>
                     <Button
                       asChild
                       className="w-full"
@@ -356,3 +359,4 @@ export default function Home() {
       <Footer />
     </div>
   );
+}
