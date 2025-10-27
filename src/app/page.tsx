@@ -278,11 +278,14 @@ export default function Home() {
                     <CardTitle className="text-2xl font-headline">
                       {pkg.name}
                     </CardTitle>
-                    <div className='flex flex-col items-center space-y-2'>
+                    <div className='flex flex-col items-center space-y-4'>
                         <div>
-                          <span className="text-lg font-medium text-red-500 line-through">
-                            Preço Concorrência: R${pkg.marketPrice}
+                          <span className="text-lg font-medium text-red-500">
+                            Preço Concorrência:
                           </span>
+                          <p className="text-4xl font-bold text-red-500 line-through">
+                            R${pkg.marketPrice}
+                          </p>
                         </div>
                         <div>
                           <span className="text-lg font-medium text-green-500">
