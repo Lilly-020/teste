@@ -20,13 +20,16 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const hlsRef = useRef<Hls | null>(null);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPausedByUser, setIsPausedByUser] = useState(false);
 
   useEffect(() => {
     const videoElement = videoRef.current;
     if (!videoElement) return;
 
     if (Hls.isSupported()) {
+      if (hlsRef.current) {
+        hlsRef.current.destroy();
+      }
       const hls = new Hls();
       hlsRef.current = hls;
       hls.loadSource(src);
@@ -52,26 +55,31 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
     };
   }, [isPlaying, onPlay]);
 
+
   useEffect(() => {
     const videoElement = videoRef.current;
     if (!videoElement) return;
-
-    if (isPlaying && !isPaused && isCurrentlyVisible) {
+    
+    // Reset pause state when isPlaying changes from parent
+    if (isPlaying) {
+      setIsPausedByUser(false);
+    }
+    
+    if (isPlaying && !isPausedByUser) {
       // Play with sound
       videoElement.loop = false;
       videoElement.muted = false;
-      if (videoElement.currentTime > 0) {
-        videoElement.play().catch(console.error);
-      } else {
+      if (videoElement.currentTime === 0) {
+        // Only reset time if we're starting fresh
         videoElement.currentTime = 0;
-        videoElement.play().catch(console.error);
       }
-    } else if (isPaused) {
-      // Manually paused by user
-      videoElement.pause();
+      videoElement.play().catch(console.error);
+    } else if (isPlaying && isPausedByUser) {
+        // Paused by user
+        videoElement.pause();
     } else {
-      // Default state: looping thumbnail
-      setIsPaused(false);
+      // Default state: looping thumbnail (isPlaying is false)
+      setIsPausedByUser(false);
       videoElement.loop = true;
       videoElement.muted = true;
       if (isCurrentlyVisible) {
@@ -80,21 +88,21 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
         videoElement.pause();
       }
     }
-  }, [isPlaying, isPaused, isCurrentlyVisible, src]);
+  }, [isPlaying, isPausedByUser, isCurrentlyVisible, src]);
+
 
   const handleTogglePlay = () => {
-    if (isPlaying) {
-      // If it's playing, toggle the paused state
-      setIsPaused(current => !current);
-    } else {
-      // If it's not playing (in loop mode), start playing with sound
-      setIsPaused(false);
+    if (!isPlaying) {
+      // If in loop mode, trigger main play
       onPlay();
+    } else {
+      // If already playing, toggle pause state
+      setIsPausedByUser(current => !current);
     }
   };
   
-  const showPlayOverlay = !isPlaying || isPaused;
-  const showHoverPauseIcon = isPlaying && !isPaused;
+  const showPlayOverlay = !isPlaying || isPausedByUser;
+  const showHoverPauseIcon = isPlaying && !isPausedByUser;
 
   return (
     <div
