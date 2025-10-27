@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, ArrowDown } from 'lucide-react';
 import HlsPlayer from '@/components/hls-player';
 import {
   Carousel,
@@ -192,9 +192,17 @@ export default function Home() {
           className="py-16 sm:py-24 animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-300"
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-4xl font-bold text-center mb-12 font-headline">
-              Featured Work
-            </h2>
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold font-headline mb-4">
+                Conheça Nossos Projetos
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                De startups a grandes corporações, damos vida a ideias com vídeos que engajam e convertem. Veja como podemos impulsionar sua marca.
+              </p>
+              <div className="mt-6 flex justify-center">
+                <ArrowDown className="h-8 w-8 text-primary animate-bounce" />
+              </div>
+            </div>
             {isMobile ? (
               <div>
                 <Carousel
