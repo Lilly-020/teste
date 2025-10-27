@@ -93,7 +93,7 @@ export default function Home() {
   const isMobile = useIsMobile();
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
-  const [autoplayPlugin, setAutoplayPlugin] = useState(() => Autoplay({ delay: 1000, stopOnInteraction: false }));
+  const [autoplayPlugin, setAutoplayPlugin] = useState(() => Autoplay({ delay: 2000, stopOnInteraction: false }));
   
   const [isInteracting, setIsInteracting] = useState(false);
   const [wasVideoActiveOnInteractionStart, setWasVideoActiveOnInteractionStart] = useState(false);
