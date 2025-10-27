@@ -117,19 +117,13 @@ export default function Home() {
       return
     }
 
-    const onSelect = () => {
+    carouselApi.on("select", () => {
       setCurrent(carouselApi.selectedScrollSnap())
       if (activeVideo) {
         setActiveVideo(null);
         autoplayPlugin.current.play();
       }
-    }
-    
-    carouselApi.on("select", onSelect);
-
-    return () => {
-      carouselApi.off("select", onSelect);
-    }
+    })
   }, [carouselApi, activeVideo])
 
 
@@ -155,15 +149,14 @@ export default function Home() {
               MotionVerse
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Breathing life into your brand with captivating motion design and
-              stunning visual effects.
+              Transforme seu marketing com vídeos de alto impacto a preços acessíveis.
             </p>
             <div className="mt-8 flex justify-center gap-4">
               <Button size="lg" asChild>
-                <a href="#packages">View Packages</a>
+                <a href="#work">Conhecer nosso trabalho</a>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <a href="#work">See Our Work</a>
+                <a href="#packages">Ver Pacotes</a>
               </Button>
             </div>
           </div>
