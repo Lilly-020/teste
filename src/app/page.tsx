@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useCallback, useEffect, useRef } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import {
@@ -281,11 +281,9 @@ export default function Home() {
               {packages.map((pkg, i) => (
                 <Card
                   key={pkg.name}
-                  className={cn(`flex flex-col h-full overflow-hidden`,
+                  className={cn(`flex flex-col h-full`,
                     pkg.popular ? 'border-primary ring-2 ring-primary shadow-lg shadow-primary/20' : '',
-                    isMobile ? 'transition-opacity duration-700' : 'animate-in fade-in-0 slide-in-from-bottom-10 duration-1000',
                     isMobile && !packagesVisible ? 'opacity-0' : 'opacity-100',
-                    `delay-${i * 200}`
                   )}
                   style={{
                     animationDelay: isMobile ? '0ms' : `${200 + i * 150}ms`
@@ -360,3 +358,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
