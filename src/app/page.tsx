@@ -40,48 +40,48 @@ const hlsVideos = [
 
 const packages = [
   {
-    name: 'Starter Pack',
-    description: 'Perfect for getting started.',
+    name: 'Plano Inicial',
+    description: 'Perfeito para começar.',
     videos: 2,
     price: 197,
     pricePerVideo: 98.5,
     features: [
-      '2 High-Quality Motion Videos',
-      'Up to 15 seconds each',
-      '2 Revision Rounds',
-      'Standard Delivery',
+      '2 Vídeos em Alta Qualidade',
+      'Até 15 segundos cada',
+      '2 Rodadas de Revisão',
+      'Entrega Padrão',
     ],
     popular: false,
     purchaseLink: '#',
   },
   {
-    name: 'Pro Pack',
-    description: 'Our most popular offering.',
+    name: 'Plano Profissional',
+    description: 'Nosso plano mais popular.',
     videos: 4,
     price: 297,
     pricePerVideo: 74.25,
     features: [
-      '4 High-Quality Motion Videos',
-      'Up to 30 seconds each',
-      '4 Revision Rounds',
-      'Express Delivery',
-      'Source Files Included',
+      '4 Vídeos em Alta Qualidade',
+      'Até 30 segundos cada',
+      '4 Rodadas de Revisão',
+      'Entrega Expressa',
+      'Arquivos Fonte Inclusos',
     ],
     popular: true,
     purchaseLink: '#',
   },
   {
-    name: 'Ultimate Pack',
-    description: 'For large projects and agencies.',
+    name: 'Plano Agência',
+    description: 'Para grandes projetos e agências.',
     videos: 6,
     price: 397,
     pricePerVideo: 66.17,
     features: [
-      '6 High-Quality Motion Videos',
-      'Up to 60 seconds each',
-      'Unlimited Revisions',
-      'Priority Support',
-      'Source Files Included',
+      '6 Vídeos em Alta Qualidade',
+      'Até 60 segundos cada',
+      'Revisões Ilimitadas',
+      'Suporte Prioritário',
+      'Arquivos Fonte Inclusos',
     ],
     popular: false,
     purchaseLink: '#',
@@ -103,10 +103,7 @@ export default function Home() {
       if (newActiveVideo) {
         autoplayPlugin.current.stop();
       } else {
-        const videoElement = document.querySelector(`video[src="${videoUrl}"]`) as HTMLVideoElement;
-        if (!videoElement || videoElement.ended) {
-           autoplayPlugin.current.play();
-        }
+         autoplayPlugin.current.play();
       }
       return newActiveVideo;
     });
@@ -117,14 +114,17 @@ export default function Home() {
       return
     }
 
-    carouselApi.on("select", () => {
-      setCurrent(carouselApi.selectedScrollSnap())
-      if (activeVideo) {
-        setActiveVideo(null);
-        autoplayPlugin.current.play();
-      }
-    })
-  }, [carouselApi, activeVideo])
+    const onSelect = () => {
+      setCurrent(carouselApi.selectedScrollSnap());
+      setActiveVideo(null); // Stop any playing video when carousel changes
+    };
+    
+    carouselApi.on("select", onSelect);
+
+    return () => {
+      carouselApi.off("select", onSelect);
+    };
+  }, [carouselApi])
 
 
   const scrollTo = useCallback(
@@ -260,11 +260,10 @@ export default function Home() {
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-4xl font-bold text-center mb-4 font-headline">
-              Service Packages
+              Nossos Planos
             </h2>
             <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-              Choose the perfect package to elevate your content. The more you
-              buy, the more you save!
+              Escolha o plano perfeito para elevar seu conteúdo. Quanto mais vídeos, maior o desconto por unidade!
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-start">
               {packages.map((pkg) => (
@@ -278,17 +277,17 @@ export default function Home() {
                 >
                   {pkg.popular && (
                     <Badge className="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2">
-                      Most Popular
+                      Mais Popular
                     </Badge>
                   )}
                   <CardHeader className="text-center pt-10">
                     <CardTitle className="text-2xl font-headline">
                       {pkg.name}
                     </CardTitle>
-                    <p className="text-4xl font-bold pt-4">${pkg.price}</p>
+                    <p className="text-4xl font-bold pt-4">R${pkg.price}</p>
                     <CardDescription>
-                      {pkg.videos} videos at ${pkg.pricePerVideo.toFixed(2)}{' '}
-                      each
+                      {pkg.videos} vídeos por R${pkg.pricePerVideo.toFixed(2).replace('.',',')}{' '}
+                      cada
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex-1">
@@ -309,7 +308,7 @@ export default function Home() {
                       className="w-full"
                       variant={pkg.popular ? 'default' : 'outline'}
                     >
-                      <a href={pkg.purchaseLink}>Purchase Now</a>
+                      <a href={pkg.purchaseLink}>Contratar Agora</a>
                     </Button>
                   </CardFooter>
                 </Card>
