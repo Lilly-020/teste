@@ -285,11 +285,11 @@ export default function Home() {
                     pkg.popular
                       ? 'border-primary ring-2 ring-primary shadow-lg shadow-primary/20'
                       : '',
-                      isMobile && 'transition-all duration-500 ease-out',
+                      isMobile && 'transition-all',
                       isMobile && !packagesVisible && 'opacity-0 translate-y-4',
-                      isMobile && packagesVisible && i === 0 && 'delay-100 animate-in slide-in-from-left-10',
-                      isMobile && packagesVisible && i === 1 && 'delay-200 animate-in fade-in',
-                      isMobile && packagesVisible && i === 2 && 'delay-300 animate-in slide-in-from-right-10'
+                      isMobile && packagesVisible && i === 0 && 'duration-1000 delay-200 animate-in slide-in-from-left-10',
+                      isMobile && packagesVisible && i === 1 && 'duration-1000 delay-400 animate-in fade-in',
+                      isMobile && packagesVisible && i === 2 && 'duration-1000 delay-600 animate-in slide-in-from-right-10'
                   )}
                 >
                   {pkg.popular && (
@@ -356,4 +356,3 @@ export default function Home() {
       <Footer />
     </div>
   );
-}
