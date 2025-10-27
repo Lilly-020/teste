@@ -94,7 +94,7 @@ export default function Home() {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const [count, setCount] = useState(0)
-  const [autoplayPlugin, setAutoplayPlugin] = useState(() => Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true }));
+  const [autoplayPlugin, setAutoplayPlugin] = useState(() => Autoplay({ delay: 3000, stopOnInteraction: true, stopOnMouseEnter: true }));
 
   const handlePlay = (videoUrl: string) => {
     setActiveVideo(current => {
@@ -114,30 +114,37 @@ export default function Home() {
       return
     }
 
-    setCount(carouselApi.scrollSnapList().length)
-    setCurrent(carouselApi.selectedScrollSnap())
+    let wasVideoActiveOnDragStart = false;
 
     const onSelect = () => {
-      setCurrent(carouselApi.selectedScrollSnap())
-      // When carousel slide changes, reset the active video
-      setActiveVideo(null);
+      // When a new slide is selected, reset any active video.
+      // This handles the case where the user drags while a video is playing.
+      // We check wasVideoActiveOnDragStart to ensure autoplay only restarts if the drag interrupted a video.
+      if (wasVideoActiveOnDragStart) {
+        setActiveVideo(null);
+        autoplayPlugin.play();
+        wasVideoActiveOnDragStart = false;
+      }
+      setCurrent(carouselApi.selectedScrollSnap());
     };
 
-    const onDrag = () => {
-      // If user drags, we should reset active video and restart autoplay
-      setActiveVideo(null);
-      autoplayPlugin.play();
+    const onDragStart = () => {
+      // Check if a video is active when the user starts dragging.
+      if (activeVideo) {
+        wasVideoActiveOnDragStart = true;
+      }
     }
 
     carouselApi.on("select", onSelect)
-    carouselApi.on("dragEnd", onDrag)
+    carouselApi.on("dragStart", onDragStart);
+
 
     return () => {
       carouselApi.off("select", onSelect);
-      carouselApi.off("dragEnd", onDrag);
+      carouselApi.off("dragStart", onDragStart);
     }
 
-  }, [carouselApi, autoplayPlugin])
+  }, [carouselApi, autoplayPlugin, activeVideo])
 
   const scrollTo = useCallback(
     (index: number) => carouselApi?.scrollTo(index),
