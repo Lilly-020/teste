@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import {
@@ -26,7 +26,6 @@ import Autoplay from "embla-carousel-autoplay"
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useIntersectionObserver } from '@/hooks/use-intersection-observer';
 import { cn } from '@/lib/utils';
-import { WhatsAppFab } from '@/components/whatsapp-fab';
 
 
 const hlsVideos = [
@@ -356,7 +355,6 @@ export default function Home() {
         </section>
       </main>
       <Footer />
-      <WhatsAppFab />
     </div>
   );
 }
