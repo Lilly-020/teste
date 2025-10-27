@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useCallback, useEffect, useRef } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import {
@@ -273,17 +273,19 @@ export default function Home() {
               {packages.map((pkg) => (
                 <Card
                   key={pkg.name}
-                  className={`relative flex flex-col h-full ${
+                  className={`flex flex-col h-full ${
                     pkg.popular
                       ? 'border-primary ring-2 ring-primary shadow-lg shadow-primary/20'
                       : ''
                   }`}
                 >
                   {pkg.popular && (
-                    <Badge className="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 flex items-center gap-2">
-                      <Crown className="h-4 w-4" />
-                      Mais Popular
-                    </Badge>
+                    <div className='relative w-full flex justify-center'>
+                      <Badge className="absolute top-0 -translate-y-1/2 flex items-center gap-2">
+                        <Crown className="h-4 w-4 animate-pulse" />
+                        Mais Popular
+                      </Badge>
+                    </div>
                   )}
                   <CardHeader className="text-center pt-10">
                     <CardTitle className="text-2xl font-headline">
