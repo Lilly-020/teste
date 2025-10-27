@@ -94,9 +94,18 @@ export default function Home() {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>()
   const [current, setCurrent] = useState(0)
   const [count, setCount] = useState(0)
+  const [autoplayPlugin, setAutoplayPlugin] = useState(() => Autoplay({ delay: 3000, stopOnInteraction: true }));
 
   const handlePlay = (videoUrl: string) => {
-    setActiveVideo(current => current === videoUrl ? null : videoUrl);
+    setActiveVideo(current => {
+      const newActiveVideo = current === videoUrl ? null : videoUrl;
+      if (newActiveVideo) {
+        autoplayPlugin.stop();
+      } else {
+        autoplayPlugin.play();
+      }
+      return newActiveVideo;
+    });
   };
 
   useEffect(() => {
@@ -166,13 +175,8 @@ export default function Home() {
                     align: 'center',
                     loop: true,
                   }}
-                  plugins={[
-                    Autoplay({
-                      delay: 5000,
-                      stopOnInteraction: true,
-                    }),
-                  ]}
-                  className="w-full max-w-md mx-auto"
+                  plugins={[autoplayPlugin]}
+                  className="w-full max-w-lg mx-auto"
                 >
                   <CarouselContent>
                     {hlsVideos.map((video, index) => (
