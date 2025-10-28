@@ -56,7 +56,7 @@ const packages = [
       'Entrega Padrão',
     ],
     popular: false,
-    purchaseLink: '#',
+    purchaseLink: 'https://stream.cakto.com.br/dbae0c2c-f91a-41c6-a4d1-92e7c7e36871/1080p/video.m3u8',
   },
   {
     name: 'Plano Profissional',
