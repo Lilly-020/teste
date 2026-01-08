@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 
 export function Header() {
@@ -19,7 +20,7 @@ export function Header() {
             <path d="M2 17l10 5 10-5" />
             <path d="M2 12l10 5 10-5" />
           </svg>
-          <span className="font-bold text-lg font-headline">MotionVerse</span>
+          <span className="font-bold text-lg font-headline">Emanuel Victor</span>
         </Link>
       </div>
     </header>

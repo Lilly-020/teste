@@ -1,11 +1,12 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'MotionVerse',
-  description: 'Breathing life into your brand with captivating motion design.',
+  title: 'Emanuel Victor - Editor de Vídeo',
+  description: 'Portfólio de Emanuel Victor, editor de vídeo especialista em After Effects e Motion Design.',
 };
 
 export default function RootLayout({
