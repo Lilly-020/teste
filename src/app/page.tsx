@@ -82,7 +82,7 @@ export default function Home() {
     <div className="flex min-h-dvh flex-col bg-background">
       <Header />
       <main className="flex-1">
-        <section className="relative overflow-hidden text-center py-24 sm:py-32 lg:py-40 animate-in fade-in duration-1000">
+        <section id="work" className="relative overflow-hidden text-center py-24 sm:py-32 lg:pb-16 lg:pt-40 animate-in fade-in duration-1000">
           <div
             aria-hidden="true"
             className="absolute inset-0 grid grid-cols-2 -space-x-52 opacity-20"
@@ -99,18 +99,11 @@ export default function Home() {
             </p>
             <div className="mt-8 flex justify-center gap-4">
               <Button size="lg" asChild>
-                <a href="#work">Conheça meu trabalho</a>
+                <a href="#work-videos">Conheça meu trabalho</a>
               </Button>
             </div>
-          </div>
-        </section>
-
-        <section
-          id="work"
-          className="py-16 sm:py-24 animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-300"
-        >
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 flex flex-col items-center">
+            
+            <div className="text-center mt-24 flex flex-col items-center animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-300">
             {isMobile ? (
                 <div className="flex flex-col items-center gap-4">
                    <h2 className="text-3xl font-bold font-headline mb-2 animate-pulse text-foreground">
@@ -132,6 +125,14 @@ export default function Home() {
                 </div>
             )}
             </div>
+          </div>
+        </section>
+
+        <section
+          id="work-videos"
+          className="py-16 sm:py-24 animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-300"
+        >
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             {isMobile ? (
               <div>
                 <Carousel
