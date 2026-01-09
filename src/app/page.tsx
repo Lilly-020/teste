@@ -121,14 +121,14 @@ export default function Home() {
             ) : (
                 <div className="flex flex-col items-center gap-4 px-4">
                     <h2 className="text-4xl font-bold font-headline mb-4">
-                        Projetos Recentes
-                    </h2>
-                    <p className="text-lg text-muted-foreground">
+                      Projetos Recentes
+                      <span className="block text-lg text-muted-foreground font-normal mt-2">
                         Aqui estão alguns exemplos de projetos desenvolvidos para marcas e criadores que
                         <br />
                         buscaram elevar o nível de seus vídeos com edições dinâmicas e motion design.
-                    </p>
-                    <ArrowDown className="h-8 w-8 text-primary animate-bounce" />
+                      </span>
+                    </h2>
+                    <ArrowDown className="h-8 w-8 text-primary animate-bounce mt-4" />
                 </div>
             )}
             </div>
