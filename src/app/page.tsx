@@ -118,12 +118,6 @@ export default function Home() {
               <Button size="lg" asChild>
                 <a href="#work-videos">Conheça meu trabalho</a>
               </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="https://wa.me/5547989095436" target="_blank" rel="noopener noreferrer">
-                  <WhatsappIcon className="mr-2 h-5 w-5" />
-                  Entrar em contato
-                </a>
-              </Button>
             </div>
              <div className="mt-16 flex justify-center animate-bounce">
               <a href="#work-videos" aria-label="Rolar para os projetos">
@@ -208,6 +202,15 @@ export default function Home() {
                 ))}
               </div>
             )}
+
+            <div className="mt-16 text-center">
+              <Button size="lg" variant="outline" asChild>
+                <a href="https://wa.me/5547989095436" target="_blank" rel="noopener noreferrer">
+                  <WhatsappIcon className="mr-2 h-5 w-5" />
+                  Entrar em contato
+                </a>
+              </Button>
+            </div>
           </div>
         </section>
 
