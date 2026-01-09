@@ -82,7 +82,7 @@ export default function Home() {
     <div className="flex min-h-dvh flex-col bg-background">
       <Header />
       <main className="flex-1">
-        <section id="work" className="relative overflow-hidden text-center py-24 sm:py-32 lg:pb-16 lg:pt-40 animate-in fade-in duration-1000">
+        <section id="work" className="relative overflow-hidden text-center py-24 sm:py-32 lg:pt-40 animate-in fade-in duration-1000">
           <div
             aria-hidden="true"
             className="absolute inset-0 grid grid-cols-2 -space-x-52 opacity-20"
