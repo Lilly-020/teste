@@ -95,6 +95,19 @@ export default function Home() {
     [carouselApi]
   );
 
+  const TitleAndDescription = ({ className }: { className?: string }) => (
+    <div className={`text-center ${className}`}>
+      <h2 className="text-4xl md:text-5xl font-bold mb-4">
+        Alguns dos meus +10.000 projetos
+      </h2>
+      <span className="block text-lg text-muted-foreground font-normal mt-2">
+        Ao longo de 6 anos de experiência, tive o prazer de colaborar com
+        diversas marcas e criadores. Aqui está uma pequena amostra do meu
+        trabalho.
+      </span>
+    </div>
+  );
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <Header />
@@ -132,14 +145,7 @@ export default function Home() {
           className="pt-16 sm:py-24 animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-300"
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                Alguns dos meus +10.000 projetos
-                <span className="block text-lg text-muted-foreground font-normal mt-2">
-                  Ao longo de 6 anos de experiência, tive o prazer de colaborar com diversas marcas e criadores. Aqui está uma pequena amostra do meu trabalho.
-                </span>
-              </h2>
-            </div>
+            <TitleAndDescription className="hidden sm:block mb-12" />
 
             {isMobile ? (
               <div className="mb-8">
@@ -201,6 +207,8 @@ export default function Home() {
                 ))}
               </div>
             )}
+            
+            <TitleAndDescription className="block sm:hidden mt-8" />
 
             <div className="mt-16 text-center">
               <Button size="lg" variant="outline" asChild>
