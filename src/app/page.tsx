@@ -133,7 +133,7 @@ export default function Home() {
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             {isMobile ? (
-              <div>
+              <div className="mb-8">
                 <Carousel
                   setApi={setCarouselApi}
                   opts={{
