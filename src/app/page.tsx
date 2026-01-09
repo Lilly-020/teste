@@ -132,6 +132,15 @@ export default function Home() {
           className="pt-16 sm:py-24 animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-300"
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4">
+                Alguns dos meus +10.000 projetos
+                <span className="block text-lg text-muted-foreground font-normal mt-2">
+                  Ao longo de 6 anos de experiência, tive o prazer de colaborar com diversas marcas e criadores. Aqui está uma pequena amostra do meu trabalho.
+                </span>
+              </h2>
+            </div>
+
             {isMobile ? (
               <div className="mb-8">
                 <Carousel
@@ -176,16 +185,6 @@ export default function Home() {
                 </div>
               </div>
             ) : (
-              <div className="text-center mb-12">
-                 <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                  Alguns dos meus +10.000 projetos
-                  <span className="block text-lg text-muted-foreground font-normal mt-2">
-                  Ao longo de 6 anos de experiência, tive o prazer de colaborar com diversas marcas e criadores. Aqui está uma pequena amostra do meu trabalho.
-                  </span>
-                </h2>
-              </div>
-            )}
-             {!isMobile && (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {hlsVideos.map((video) => (
                   <div
