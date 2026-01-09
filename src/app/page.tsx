@@ -94,7 +94,7 @@ export default function Home() {
               Emanuel Victor
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Editor de vídeo especialista em After Effects e Motion Design, focado em criar narrativas visuais dinâmicas que comunicam e engajam.
+              +10.000 projetos em 6 anos de experiência
             </p>
             <div className="mt-8 flex justify-center gap-4">
               <Button size="lg" asChild>

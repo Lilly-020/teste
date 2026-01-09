@@ -7,9 +7,6 @@ export function Header() {
       <div className="container flex h-14 max-w-screen-2xl items-center px-4 sm:px-6 lg:px-8">
         <div className="flex items-center space-x-4">
           <span className="font-bold text-lg font-headline">Emanuel Victor</span>
-          <span className="hidden sm:inline-block text-sm text-muted-foreground border-l border-border/40 pl-4">
-            +10.000 projetos em 6 anos de experiência
-          </span>
         </div>
       </div>
     </header>
