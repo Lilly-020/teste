@@ -5,7 +5,6 @@ import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Button } from '@/components/ui/button';
-import { ArrowDown } from 'lucide-react';
 import HlsPlayer from '@/components/hls-player';
 import {
   Carousel,
@@ -101,29 +100,6 @@ export default function Home() {
               <Button size="lg" asChild>
                 <a href="#work-videos">Conheça meu trabalho</a>
               </Button>
-            </div>
-            
-            <div className="text-center mt-24 flex flex-col items-center animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-300">
-            {isMobile ? (
-                <div className="flex flex-col items-center gap-4">
-                   <h2 className="text-3xl font-bold font-headline mb-2 animate-pulse text-foreground">
-                      Explore Alguns Projetos
-                  </h2>
-                  <ArrowDown className="h-8 w-8 text-primary animate-bounce" />
-                </div>
-            ) : (
-                <div className="flex flex-col items-center gap-4 px-4">
-                    <h2 className="text-4xl font-bold font-headline mb-4">
-                      Alguns dos meus +10.000 projetos
-                      <span className="block text-lg text-muted-foreground font-normal mt-2">
-                        Ao longo de 6 anos de experiência, tive o prazer de colaborar com diversas marcas e criadores.
-                        <br />
-                        Aqui está uma pequena amostra do meu trabalho.
-                      </span>
-                    </h2>
-                    <ArrowDown className="h-8 w-8 text-primary animate-bounce mt-4" />
-                </div>
-            )}
             </div>
           </div>
         </section>
