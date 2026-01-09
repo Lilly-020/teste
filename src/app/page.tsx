@@ -1,7 +1,7 @@
-
 'use client';
 
 import React, { useState, useCallback, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Button } from '@/components/ui/button';
@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/carousel';
 import Autoplay from "embla-carousel-autoplay"
 import { useIsMobile } from '@/hooks/use-mobile';
+import { ArrowDown } from 'lucide-react';
 
 
 const hlsVideos = [
@@ -101,6 +102,11 @@ export default function Home() {
                 <a href="#work-videos">Conheça meu trabalho</a>
               </Button>
             </div>
+             <div className="mt-16 flex justify-center animate-bounce">
+              <a href="#work-videos" aria-label="Rolar para os projetos">
+                <ArrowDown className="w-8 h-8 text-muted-foreground" />
+              </a>
+            </div>
           </div>
         </section>
 
@@ -171,6 +177,28 @@ export default function Home() {
             )}
           </div>
         </section>
+        
+        <section id="results" className="py-16 sm:py-24">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tighter mb-4">Resultados em Ação: Crescimento de Canal no YouTube</h2>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-12">
+              A prova de uma boa edição é o resultado que ela gera. Para o canal de comédia "Mano_vpa", com mais de 30 mil inscritos, minha edição foi fundamental para alcançar mais de 1 milhão de visualizações em apenas 3 meses e impulsionar vídeos individuais a mais de 100 mil views.
+            </p>
+            <div className="max-w-4xl mx-auto rounded-xl overflow-hidden shadow-2xl shadow-primary/10">
+               <Image
+                  src="https://storage.googleapis.com/monorepo-prod-project-resources/user-uploads/627a5d7c-2d88-433a-b852-c625890833eb/mano_vpa_youtube.png"
+                  alt="Canal do YouTube Mano_vpa com 32,7 mil inscritos"
+                  width={1080}
+                  height={326}
+                  layout="responsive"
+                />
+            </div>
+            <p className="mt-8 text-md md:text-lg text-muted-foreground max-w-2xl mx-auto">
+              Essa mesma dinâmica pode ser aplicada em qualquer nicho: de vídeos corporativos a conteúdo casual para redes sociais. Meu trabalho é garantir que a mensagem seja entregue de forma profissional e impactante, sempre.
+            </p>
+          </div>
+        </section>
+
       </main>
       <Footer />
     </div>
