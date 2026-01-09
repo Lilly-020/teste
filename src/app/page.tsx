@@ -82,7 +82,7 @@ export default function Home() {
     <div className="flex min-h-dvh flex-col bg-background">
       <Header />
       <main className="flex-1">
-        <section id="work" className="relative overflow-hidden text-center py-24 sm:py-32 lg:pt-40 animate-in fade-in duration-1000">
+        <section id="work" className="relative overflow-hidden text-center pt-24 pb-8 sm:pt-32 sm:pb-16 lg:pt-40 animate-in fade-in duration-1000">
           <div
             aria-hidden="true"
             className="absolute inset-0 grid grid-cols-2 -space-x-52 opacity-20"
@@ -95,7 +95,7 @@ export default function Home() {
               Emanuel Victor
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Especialista em motion design e edições de vídeo dinâmicas. Transformo ideias em vídeos de alta performance que capturam a atenção, comunicam mensagens de forma clara e elevam o padrão visual de marcas e criadores. Abaixo, você encontrará exemplos práticos de como aplico motion design e narrativa visual para gerar resultados.
+            Especialista em motion design e edições de vídeo dinâmicas. Transformo ideias em vídeos de alta performance que capturam a atenção, comunicam mensagens de forma clara e elevam o padrão visual de marcas e criadores. Abaixo, você encontrará exemplos práticos de como aplico motion design e narrativa visual para gerar resultados.
             </p>
             <div className="mt-8 flex justify-center gap-4">
               <Button size="lg" asChild>
@@ -117,6 +117,9 @@ export default function Home() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             {isMobile ? (
               <div>
+                <h2 className="text-3xl font-bold tracking-tighter text-center mb-8">
+                  Explore Alguns Projetos
+                </h2>
                 <Carousel
                   setApi={setCarouselApi}
                   opts={{
@@ -159,6 +162,16 @@ export default function Home() {
                 </div>
               </div>
             ) : (
+              <div className="text-center mb-12">
+                 <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">
+                  Alguns dos meus +10.000 projetos
+                  <span className="block text-lg text-muted-foreground font-normal mt-2">
+                  Ao longo de 6 anos de experiência, tive o prazer de colaborar com diversas marcas e criadores. Aqui está uma pequena amostra do meu trabalho.
+                  </span>
+                </h2>
+              </div>
+            )}
+             {!isMobile && (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {hlsVideos.map((video) => (
                   <div
