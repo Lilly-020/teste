@@ -177,7 +177,7 @@ export default function Home() {
               </div>
             ) : (
               <div className="text-center mb-12">
-                 <h2 className="text-4xl md:text-5xl font-bold tracking-tighter mb-4">
+                 <h2 className="text-4xl md:text-5xl font-bold mb-4">
                   Alguns dos meus +10.000 projetos
                   <span className="block text-lg text-muted-foreground font-normal mt-2">
                   Ao longo de 6 anos de experiência, tive o prazer de colaborar com diversas marcas e criadores. Aqui está uma pequena amostra do meu trabalho.
