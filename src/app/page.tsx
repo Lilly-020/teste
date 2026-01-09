@@ -112,14 +112,11 @@ export default function Home() {
 
         <section
           id="work-videos"
-          className="py-16 sm:py-24 animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-300"
+          className="pt-16 sm:py-24 animate-in fade-in-0 slide-in-from-bottom-10 duration-1000 delay-300"
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             {isMobile ? (
               <div>
-                <h2 className="text-3xl font-bold tracking-tighter text-center mb-8">
-                  Explore Alguns Projetos
-                </h2>
                 <Carousel
                   setApi={setCarouselApi}
                   opts={{
