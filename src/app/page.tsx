@@ -94,7 +94,7 @@ export default function Home() {
               Emanuel Victor
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              +10.000 projetos em 6 anos de experiência
+              Especialista em motion design e edições de vídeo dinâmicas. Transformo ideias em vídeos de alta performance que capturam a atenção, comunicam mensagens de forma clara e elevam o padrão visual de marcas e criadores. Abaixo, você encontrará exemplos práticos de como aplico motion design e narrativa visual para gerar resultados.
             </p>
             <div className="mt-8 flex justify-center gap-4">
               <Button size="lg" asChild>
