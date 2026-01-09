@@ -114,18 +114,18 @@ export default function Home() {
             {isMobile ? (
                 <div className="flex flex-col items-center gap-4">
                    <h2 className="text-3xl font-bold font-headline mb-2 animate-pulse text-foreground">
-                      Meus Projetos
+                      Explore Alguns Projetos
                   </h2>
                   <ArrowDown className="h-8 w-8 text-primary animate-bounce" />
                 </div>
             ) : (
                 <div className="flex flex-col items-center gap-4 px-4">
                     <h2 className="text-4xl font-bold font-headline mb-4">
-                      Projetos Recentes
+                      Alguns dos meus +10.000 projetos
                       <span className="block text-lg text-muted-foreground font-normal mt-2">
-                        Aqui estão alguns exemplos de projetos desenvolvidos para marcas e criadores que
+                        Ao longo de 6 anos de experiência, tive o prazer de colaborar com diversas marcas e criadores.
                         <br />
-                        buscaram elevar o nível de seus vídeos com edições dinâmicas e motion design.
+                        Aqui está uma pequena amostra do meu trabalho.
                       </span>
                     </h2>
                     <ArrowDown className="h-8 w-8 text-primary animate-bounce mt-4" />
